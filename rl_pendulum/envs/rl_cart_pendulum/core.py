@@ -52,7 +52,7 @@ class RL_Cart_Pendulum_Environment_Core():
         pass
 
     def convert_net_2pi_angles_to_pi_angles(self, angles : np.array):
-        """ Convert joint angles \theta \in [-inf; inf] (uses net [0; +-2pi] rotation) --> to [0, 2pi] --> to [pi, -pi].
+        """ Convert joint angles \theta \\in [-inf; inf] (uses net [0; +-2pi] rotation) --> to [0, 2pi] --> to [pi, -pi].
             (The zero angle is always upwards, positive in the left direction) """
 
         # Converting net [0; +-2pi] angles (means (-inf; +inf) angles with two-directional rotation)
@@ -164,7 +164,7 @@ class RL_Cart_Pendulum_Environment_Core():
                 t_fe += t
 
             # agent step time
-            if agent_func != None:
+            if agent_func is not None:
                 t1 = time.perf_counter()
                 agent_func(sample_state)
                 t = time.perf_counter() - t1

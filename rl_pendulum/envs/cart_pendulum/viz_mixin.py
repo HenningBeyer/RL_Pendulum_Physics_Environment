@@ -20,7 +20,7 @@ class Cart_Pendulum_Visualization_Mixin():
 
 
 
-    def math_summary(self):
+    def math_summary(self) -> None:
         # unpacking self.math
         ## placing all naming dependencies here:
         str2func  = self.math['str_to_func']
@@ -110,7 +110,7 @@ class Cart_Pendulum_Visualization_Mixin():
                      <h4> Robotic Cart-Pendulum Dynamics </h3> \
                      <br> \
                      <blockquote> \
-                        $M(q)\ddot{{q}} + C(q, \dot{{q}})\dot{{q}} + g(q) + D\dot{{q}} - b(q)\ddot{{x_c}} = 0$ <br><br> \
+                        $M(q)\\ddot{{q}} + C(q, \\dot{{q}})\\dot{{q}} + g(q) + D\\dot{{q}} - b(q)\\ddot{{x_c}} = 0$ <br><br> \
                         ${M_string}$ <br><br> \
                         ${Lode_diff_string}$ <br><br> \
                         ${C_string}$ <br><br> \
@@ -556,7 +556,7 @@ class Cart_Pendulum_Visualization_Mixin():
         plt.close() # prevent output rendering
         return animation.FuncAnimation(fig, update_fig, frames=int(np.floor(frames)), interval=1/fps*1000, blit=True)
 
-    def simulation_dataset_plot(self, sim_df):
+    def simulation_dataset_plot(self, sim_df: pd.DataFrame) -> None:
         """ Plots a Simulation 2x2 Summary given a DataFrame with the format from Cart_Pendulum_Simulation_Mixin"""
         fig, axs = plt.subplots(nrows=2, ncols=2, layout='constrained', figsize=(14,8))
         fig.suptitle(f'Simulation Data Visualisation ($n$ = {self.n})', fontsize='large')
@@ -605,7 +605,7 @@ class Cart_Pendulum_Visualization_Mixin():
 
         plt.show()
 
-    def trajectory_plot(self, sim_df):
+    def trajectory_plot(self, sim_df: pd.DataFrame) -> None:
 
         colors = ['#D03030','#5050D0','#30C030','#E09020','#30A0A0','#8060C0','#C050C0']*3
 

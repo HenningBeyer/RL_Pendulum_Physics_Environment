@@ -1,3 +1,5 @@
+from typing import Any, Dict
+
 import numpy as np
 import dill 
 
@@ -8,7 +10,7 @@ class Cart_Pendulum_Parameter_Manager():
         
         This class is also very useful for validity checks requested by the UI.
     """
-    def __init__(self, **params):
+    def __init__(self, **params: Any) -> None:
         
         # Parameter unpacking:
         self.n                      = params['constants']['n']
@@ -30,13 +32,13 @@ class Cart_Pendulum_Parameter_Manager():
         
         self.__parameter_sanity_check(params)
         
-    def __parameter_sanity_check(self, params):
+    def __parameter_sanity_check(self, params: Dict[str, Any]) -> None:
         constants      = params['constants']
         # Checking type definitions
         assert (self.env_type in ('inverted pendulum', 'compound pendulum')), (f"env_type must be either 'inverted pendulum' or 'compound pendulum'")
             
         # Checking constant definitions            
-        list_defined_constants = ['l', 'r', 'm', '\mu', 'I']
+        list_defined_constants = ['l', 'r', 'm', r'\mu', 'I']
         for c_ in list_defined_constants:
             assert (len(constants[c_])  == self.n), (f"{constants[c_]} needs to have n={self.n} entries for {c_}")
         

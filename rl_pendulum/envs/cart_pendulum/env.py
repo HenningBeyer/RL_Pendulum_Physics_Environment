@@ -1,3 +1,5 @@
+from typing import Any
+
 from rl_pendulum.envs.cart_pendulum.param_manager import Cart_Pendulum_Parameter_Manager
 from rl_pendulum.envs.cart_pendulum.math import Cart_Pendulum_Math
 from rl_pendulum.envs.cart_pendulum.sim_mixin import Cart_Pendulum_Simulation_Mixin
@@ -9,7 +11,7 @@ class Cart_Pendulum_Environment(Cart_Pendulum_Parameter_Manager,        # Parent
                                 Cart_Pendulum_Visualization_Mixin        # Mixin class that just adds methods; uses self.math in its methods; provides animation, plotting, and math summarization
                                ):
     """ This is the full pendulum class with Cart_Pendulum_Parameter_Manager, Cart_Pendulum_Math and its optional mixin classes """
-    def __init__(self, **params):
+    def __init__(self, **params: Any) -> None:
         """ Initializes Cart_Pendulum_Parameter_Manager and Cart_Pendulum_Math (parent classes) 
             Mixin classes are not initialized; they have by definition no __init__().
         """

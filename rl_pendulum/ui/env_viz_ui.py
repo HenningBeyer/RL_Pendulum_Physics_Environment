@@ -60,7 +60,7 @@ class Env_Data_Analysis_UI:
         """
         self.env_data = df
         self.sim_data_preview_panel.update_data(self.env_data) # this changes the underlying ui attribute, changing the self.ui from Env_Data_Analysis_UI too
-        if info != None:
+        if info is not None:
             self.sim_data_preview_panel.update_step_time_info(info)
         self.sim_data_viz_panel.update_data(self.env_data)
         
@@ -481,7 +481,7 @@ class Data_Analysis_Panel:
     ### Parallel Coordinate Callbacks
     def update_pc_plot(self, event):
         self.correct_color_faeture_selection() 
-        if self.pc_coloring_feats.value != None:
+        if self.pc_coloring_feats.value is not None:
             self.pc_plot.object = update_pc_plot(df=self.env_data, 
                                                  idx_range=self.wb_slider.value,
                                                  col_names=self.pc_plot_feats.value,

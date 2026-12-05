@@ -1,3 +1,5 @@
+from typing import Any, Dict
+
 import pandas as pd
 import numpy as np
 import sympy as smp
@@ -11,14 +13,14 @@ class Cart_Pendulum_Math():
     """ # Note: Initializing this class will take more than a minute for n>3
         ## Slow Sympy functions like smp.simplify() do not support multiprocessing and are always executed on one core.
     """
-    def __init__(self, **constants): 
+    def __init__(self, **constants: Any) -> None: 
         self._define_constants(constants)
         self._define_variables()
         self._define_simulation_functions()
         self._define_q_matrices_and_q_mappings()
         self._define_equations_and_matrices()
 
-    def _define_constants(self, constants_str2val):
+    def _define_constants(self, constants_str2val: Dict[str, Any]) -> None:
         # Defining constant string-to-symbol mapping and symbol-to-value mapping here
         consts_s  = ['n'] + ['g'] + ['w'] + ['w_c'] + ["m_c"]# n: number of rods, w: track width, w_c: cart width, m_c: cart mass (no effect inside simulation!!)
         l_s       = [f"l_{n_}"                for n_ in self.n_range] # rod lengths
@@ -55,13 +57,13 @@ class Cart_Pendulum_Math():
                                'str_to_val' : ddqf_constants_str_to_val, 
                                'sym_to_val' : ddqf_constants_sym_to_val} # only holds all constants needed inside ddqf (the final equation of motion)
                                                                          # having n or w substituted into ddqf results in broken pendulum danamics...
-    def _define_variables(self):
+    def _define_variables(self) -> None:
         # (Changed with environment step, impacts functions)
         t, a_a    = [['t'], ['a_a']]
         variables = t + a_a
         self.variables = {sym : smp.symbols(sym, real=True) for sym in variables}
         
-    def _define_simulation_functions(self):
+    def _define_simulation_functions(self) -> None:
         
         # Lists to be filled for string-symbol-function mappings inside self.math
         sim_func_strings       = []
@@ -146,7 +148,7 @@ class Cart_Pendulum_Math():
                      'str_to_equation' : {},
                      'str_to_sol_func' : {}}
         
-    def _define_q_matrices_and_q_mappings(self):
+    def _define_q_matrices_and_q_mappings(self) -> None:
         
         sim_matrix_strings = []
         sim_matrix_funcs   = []
@@ -206,7 +208,7 @@ class Cart_Pendulum_Math():
         
         self.math['str_to_matrix'].update(simulation_matrices_str_to_func)
         
-    def _define_equations_and_matrices(self):
+    def _define_equations_and_matrices(self) -> None:
         
         # Lists to be filled:
         sim_equation_strings = []
@@ -223,7 +225,7 @@ class Cart_Pendulum_Math():
         str2mat        = self.math['str_to_matrix']
         t              = self.variables['t']
         L_func         = str2func['L']
-        mu_strings     = ["\mu_0"] + [fr"\mu_{n_}" for n_ in self.n_range]
+        mu_strings     = [r"\mu_0"] + [fr"\mu_{n_}" for n_ in self.n_range]
         mu_symbols     = [self.constants['str_to_sym'][str_] for str_ in mu_strings]
         ddx_c_symbol   = str2sym[r'\ddot{x_c}']
         theta_strings  = [fr"\theta_{n_}"          for n_ in self.n_range]
@@ -267,7 +269,7 @@ class Cart_Pendulum_Math():
 
         # Coriolismatrix C(q, \dot{q})
         ## dM-2C should be skew-symmetric
-        C_string           = ['C(q, \dot{q})']
+        C_string           = [r'C(q, \dot{q})']
         C                  = smp.Rational(1,2)*Lode_diff.jacobian(dq) 
         sim_matrix_strings += C_string
         sim_matrices       += [C]

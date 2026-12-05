@@ -366,7 +366,7 @@ class RL_Cart_Pendulum_Feature_Engineering():
         r_list = np.array([self.constants['str_to_val'][f"r_{n_}"] for n_ in self.n_range])
         diff_pxm_summands = [-l_list[n_-1] * arr[buffer_idx, self.s2i[fr'$$\dot{{\theta_{n_}}}$$']] * np.cos(arr[buffer_idx, self.s2i[fr"$$\theta_{{{n_}}}$$"]]) for n_ in self.n_range]
         diff_pym_summands = [-l_list[n_-1] * arr[buffer_idx, self.s2i[fr'$$\dot{{\theta_{n_}}}$$']] * np.sin(arr[buffer_idx, self.s2i[fr"$$\theta_{{{n_}}}$$"]]) for n_ in self.n_range] 
-        out_dpxm = np.array([[np.sum(diff_pxm_summands[:n_-1], axis=0) - r_list[n_-1] * arr[buffer_idx, self.s2i[fr'$$\dot{{\theta_{n_}}}$$']] * np.cos(arr[buffer_idx, self.s2i[fr"$$\theta_{{{n_}}}$$"]]) for n_ in self.n_range]]) + arr[buffer_idx, self.s2i['$$\dot{x_c}$$']]
+        out_dpxm = np.array([[np.sum(diff_pxm_summands[:n_-1], axis=0) - r_list[n_-1] * arr[buffer_idx, self.s2i[fr'$$\dot{{\theta_{n_}}}$$']] * np.cos(arr[buffer_idx, self.s2i[fr"$$\theta_{{{n_}}}$$"]]) for n_ in self.n_range]]) + arr[buffer_idx, self.s2i[r'$$\dot{x_c}$$']]
         out_dpym = np.array([[np.sum(diff_pym_summands[:n_-1], axis=0) - r_list[n_-1] * arr[buffer_idx, self.s2i[fr'$$\dot{{\theta_{n_}}}$$']] * np.sin(arr[buffer_idx, self.s2i[fr"$$\theta_{{{n_}}}$$"]]) for n_ in self.n_range]])
         return out_dpxm, out_dpym
     
@@ -508,7 +508,7 @@ class RL_Cart_Pendulum_Feature_Engineering():
         out_dpxm, out_dpym = self.__pxm_pym_derivatives(arr, buffer_idx)
         for n_ in self.n_range:
             arr[buffer_idx, self.s2i[fr'$$V_{{{n_}}}$$']] = m_list[n_-1]*g*arr[buffer_idx, self.s2i[f"$$p_{{y_{n_}}}^{{m}}$$"]] 
-        arr[buffer_idx, self.s2i[fr'$$T_{{trans_{{c}}}}$$']] = 0.5*m_c*arr[buffer_idx, self.s2i['$$\dot{x_c}$$']]**2
+        arr[buffer_idx, self.s2i[fr'$$T_{{trans_{{c}}}}$$']] = 0.5*m_c*arr[buffer_idx, self.s2i[r'$$\dot{x_c}$$']]**2
         for n_ in self.n_range: 
             arr[buffer_idx, self.s2i[fr'$$T_{{trans_{{{n_}}}}}$$']] = 0.5*m_list[n_-1]*(out_dpxm[-1, n_-1]**2 + out_dpym[-1, n_-1]**2) 
         for n_ in self.n_range:    

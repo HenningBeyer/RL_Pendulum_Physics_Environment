@@ -340,7 +340,7 @@ class RL_Env_FE_Params_UI():
                                           "- 'long' : 100% of features; 'medium' ~50-60% of features; 'short' ~ 25-35% of features",
             'tsfe_features'             : "- Chose features that will be part of TSFE \n" + \
                                           "- You may only chose around 2-5 features for small models (there will be a lot of output features) \n" + \
-                                          "- Note: these features explicitly represent the column names of output features. They look like '˙xc\dot{x_c}'",
+                                          "- Note: these features explicitly represent the column names of output features. They look like '˙xc\\dot{x_c}'",
             'do_diff_tsfe'              : "- Toggle the subprocess of TSFE which involves taking differences between two time stamps. \n" +\
                                           "- Differences are applied to all selected features on a predefined offset window.",
             'do_overl_tsfe'             : "- Toggle the subprocess of TSFE which involves applying aggregation functions on overlapping windows. \n" + \
