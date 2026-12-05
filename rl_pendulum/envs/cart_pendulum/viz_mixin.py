@@ -110,7 +110,7 @@ class Cart_Pendulum_Visualization_Mixin():
                      <h4> Robotic Cart-Pendulum Dynamics </h3> \
                      <br> \
                      <blockquote> \
-                        $M(q)\ddot{{q}} + C(q, \dot{{q}})\dot{{q}} + g(q) + D\dot{{q}} - b(q)\ddot{{x_c}} = 0$ <br><br> \
+                        $M(q)\\ddot{{q}} + C(q, \\dot{{q}})\\dot{{q}} + g(q) + D\\dot{{q}} - b(q)\\ddot{{x_c}} = 0$ <br><br> \
                         ${M_string}$ <br><br> \
                         ${Lode_diff_string}$ <br><br> \
                         ${C_string}$ <br><br> \

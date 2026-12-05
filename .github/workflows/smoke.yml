@@ -1,0 +1,26 @@
+name: Smoke Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate pyproject.toml and run smoke tests
+        run: |
+          python -c "import tomllib; tomllib.load(open('pyproject.toml', 'rb'))"
+          python -W error::SyntaxWarning -m unittest discover -s tests -v

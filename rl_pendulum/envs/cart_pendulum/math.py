@@ -223,7 +223,7 @@ class Cart_Pendulum_Math():
         str2mat        = self.math['str_to_matrix']
         t              = self.variables['t']
         L_func         = str2func['L']
-        mu_strings     = ["\mu_0"] + [fr"\mu_{n_}" for n_ in self.n_range]
+        mu_strings     = [r"\mu_0"] + [fr"\mu_{n_}" for n_ in self.n_range]
         mu_symbols     = [self.constants['str_to_sym'][str_] for str_ in mu_strings]
         ddx_c_symbol   = str2sym[r'\ddot{x_c}']
         theta_strings  = [fr"\theta_{n_}"          for n_ in self.n_range]
@@ -267,7 +267,7 @@ class Cart_Pendulum_Math():
 
         # Coriolismatrix C(q, \dot{q})
         ## dM-2C should be skew-symmetric
-        C_string           = ['C(q, \dot{q})']
+        C_string           = [r'C(q, \dot{q})']
         C                  = smp.Rational(1,2)*Lode_diff.jacobian(dq) 
         sim_matrix_strings += C_string
         sim_matrices       += [C]

@@ -36,7 +36,7 @@ class Cart_Pendulum_Parameter_Manager():
         assert (self.env_type in ('inverted pendulum', 'compound pendulum')), (f"env_type must be either 'inverted pendulum' or 'compound pendulum'")
             
         # Checking constant definitions            
-        list_defined_constants = ['l', 'r', 'm', '\mu', 'I']
+        list_defined_constants = ['l', 'r', 'm', r'\mu', 'I']
         for c_ in list_defined_constants:
             assert (len(constants[c_])  == self.n), (f"{constants[c_]} needs to have n={self.n} entries for {c_}")
         

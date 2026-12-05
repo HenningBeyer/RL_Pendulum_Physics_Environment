@@ -24,7 +24,7 @@ class Cart_Pendulum_Simulation_Mixin():
             - Note: parallel computation of this simulation is easily possible when ignoring bumping
                 --> In order to implement bumping here correctly, one needs to implement a step-wise calculation of acceleration, velocity, and position, and apply the solver for EVERY SINGLE step, not just once. 
                 --> The if statements along the step-wise integrating are slow too, and do not really allow flexible simulations for more than 10000 steps.
-                --> Also consider using \ddot{x_c} as control function input, not x_c
+                --> Also consider using \\ddot{x_c} as control function input, not x_c
         """
         
         assert (len(params['initial_angles'])     == self.n)
@@ -105,7 +105,7 @@ class Cart_Pendulum_Simulation_Mixin():
         pyr_data          = np.squeeze(pyr_data, axis=1)
         data              = np.concatenate((xc_data_, pxr_data, pyr_data, theta_data, dtheta_data, ddtheta_data), axis=0)
         df = pd.DataFrame(data.T, index=t,
-                          columns=['$$x_c$$', '$$\dot{x_c}$$', '$$\ddot{x_c}$$'] + 
+                          columns=['$$x_c$$', r'$$\dot{x_c}$$', r'$$\ddot{x_c}$$'] + 
                                   [fr"$$p_{{x_{n_}}}^{{r}}$$" for n_ in self.n_range] +
                                   [fr"$$p_{{y_{n_}}}^{{r}}$$" for n_ in self.n_range] +
                                   [fr'$$\theta_{{{i}}}$$' for i in self.n_range] +
