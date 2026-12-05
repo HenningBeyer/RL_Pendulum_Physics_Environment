@@ -1,3 +1,5 @@
+from typing import Any
+
 import pandas as pd
 import numpy as np
 import sympy as smp
@@ -14,7 +16,7 @@ class Cart_Pendulum_Simulation_Mixin():
         inside the step function.
     """
     
-    def full_simulation_data(self, **params):
+    def full_simulation_data(self, **params: Any) -> pd.DataFrame:
         """ Returns full simulation trajectory, allows only non-reactive control input.
             Allows fast parallel computation for testing. 
             The control function has to be a differentiable sympy function of the x-cart-position only dependent on t. 

@@ -164,7 +164,7 @@ class RL_Cart_Pendulum_Environment_Core():
                 t_fe += t
 
             # agent step time
-            if agent_func != None:
+            if agent_func is not None:
                 t1 = time.perf_counter()
                 agent_func(sample_state)
                 t = time.perf_counter() - t1

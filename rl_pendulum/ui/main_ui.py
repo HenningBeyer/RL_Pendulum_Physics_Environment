@@ -168,7 +168,7 @@ class Main_UI_Callback_Mixin:
             params = self.rl_env_config_ui.get_param_values() # use the past defined params; there will not be much difference if the user validate these params or not: there will always be an error
             value_ = self.env_data_analysis_ui.sim_parameter_wb.param_to_component['load_env'].value
 
-            if value_ != None:
+            if value_ is not None:
                 # Load the RL_Cart_Pendulum class object from a .pkl file (This is always very fast)
                 ## (Security Warning: only use your own .pkl files when possible)
                 self.env_data_analysis_ui.rl_sim_env = dill.loads(value_)

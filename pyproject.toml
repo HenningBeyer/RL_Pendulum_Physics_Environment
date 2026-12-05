@@ -38,3 +38,11 @@ Issues = "https://github.com/HenningBeyer/RL_Pendulum_Physics_Environment/issues
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["rl_pendulum*"]
+
+[tool.ruff]
+target-version = "py39"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "B", "W"]
+ignore = ["E501"]

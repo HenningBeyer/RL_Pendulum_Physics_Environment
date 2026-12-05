@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+title: "RL Pendulum Physics Environment: Flexible n-Rod Cart-Pendulum Simulator"
+message: "If you use this software in your research, please cite it using the metadata below."
+type: software
+authors:
+  - given-names: Henning
+    family-names: Beyer
+repository-code: "https://github.com/HenningBeyer/RL_Pendulum_Physics_Environment"
+license: MIT
+version: "1.0.0"
+keywords:
+  - reinforcement-learning
+  - physics-simulation
+  - cart-pendulum
+  - control-theory
+  - plotly
+  - panel
