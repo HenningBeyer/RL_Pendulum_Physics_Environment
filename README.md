@@ -1,4 +1,10 @@
 # RL Pendulum Physics Environment
+
+[![Smoke Tests](https://github.com/HenningBeyer/RL_Pendulum_Physics_Environment/actions/workflows/smoke.yml/badge.svg)](https://github.com/HenningBeyer/RL_Pendulum_Physics_Environment/actions/workflows/smoke.yml)
+[![License: MIT](https://img.shields.io/github/license/HenningBeyer/RL_Pendulum_Physics_Environment?style=flat)](LICENSE)
+![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-3776AB?style=flat&logo=python&logoColor=white)
+![Plotly / Panel](https://img.shields.io/badge/viz-Plotly%20%2F%20Panel-3F4F75?style=flat)
+
 This is a released package of a mathematically simulated pendulum that can be flexibly adapted for applying it as an RL environment. An advantage of this pendulum simulation is the flexibility of the parameter definition, *including the number of rods*, the rod masses, rod inertias, and more.
 
 It is aimed to enable more flexible RL research on the difficult control problem of the cart-pendulum environment.
