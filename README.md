@@ -60,3 +60,7 @@ If you only want to run the RL pendulum in a notebook, it is recommended to only
 
 🚧 Note that the [rl_pendulum/envs/rl_cart_pendulum](https://github.com/HenningBeyer/RL_Pendulum_Physics_Environment/tree/main/rl_pendulum/envs/rl_cart_pendulum) is not fully functional, but provides an extensive feature engineering pipeline. The JAX/Jumanji reimplementation using [Stoix](https://github.com/EdanToledo/Stoix) agents is available in [`Physics-Environments`](https://github.com/HenningBeyer/Physics-Environments).
 
+## License
+
+This project is licensed under the **MIT License** — see [`LICENSE`](LICENSE) for details.
+

@@ -7,6 +7,7 @@ name = "rl_pendulum"
 version = "1.0.0"
 description = "A simulated n-rod cart-pendulum with a flexible interface for reuse as an RL environment."
 readme = "README.md"
+license = { file = "LICENSE" }
 requires-python = ">=3.9"
 dependencies = [
     "dill",
@@ -29,6 +30,10 @@ ui = [
     "pyviz-comms",
     "watchfiles",
 ]
+
+[project.urls]
+Repository = "https://github.com/HenningBeyer/RL_Pendulum_Physics_Environment"
+Issues = "https://github.com/HenningBeyer/RL_Pendulum_Physics_Environment/issues"
 
 [tool.setuptools.packages.find]
 where = ["."]
